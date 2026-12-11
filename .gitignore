@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+.venv-train/
+venv/
+env/
+
+# Python build & cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Local secrets & user data
+.env
+*.db
+*.sqlite3
+
+# Exported datasets & trained model weights
+data/*.jsonl
+models/
+outputs/
+wandb/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

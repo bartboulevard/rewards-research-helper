@@ -1,0 +1,11 @@
+# Isolated ML dependencies for Milestone 4 (LoRA / QLoRA fine-tuning).
+# Recommended environment: Python 3.11 or 3.12 (.venv-train).
+torch>=2.3.0
+transformers>=4.45.0
+datasets>=3.0.0
+peft>=0.13.0
+trl>=0.11.0
+accelerate>=1.0.0
+
+# Optional (install separately on NVIDIA CUDA machines for 4-bit QLoRA):
+# bitsandbytes>=0.43.0
