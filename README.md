@@ -1,8 +1,8 @@
 # Rewards Companion & Adaptive LLM Research Trail
 
-> **Project Status**: **Milestone 1 (Initial Scaffolding & Core Data Layer)**.
-> This initial commit includes the cross-platform package layout, configuration (`platformdirs` + `pydantic-settings`), SQLite persistence/models, a runnable CLI info stub, documentation, and smoke tests.
-> See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system design and upcoming milestones (Ollama client, Textual TUI, and LoRA fine-tuning scripts).
+> **Project Status**: **Milestone 2 (LLM Client, Adaptive Memory & Browser Helper)**.
+> Includes cross-platform package scaffolding, SQLite persistence/models, adaptive few-shot memory, async Ollama structured-output client + offline `--mock` fallback, manual browser helpers, CLI preview commands, and automated tests.
+> See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system design and upcoming milestones (Textual TUI and LoRA fine-tuning scripts).
 
 A cross-platform **Textual** terminal application (**Linux, Windows, macOS**) designed to pair:
 
@@ -36,12 +36,16 @@ py -m venv .venv
 pip install -e ".[dev]"
 ```
 
-### Verify the Setup
+### Verify & Preview from the CLI
 
 ```bash
 rewards-helper --info
+rewards-helper --suggest "how do solid-state batteries work" --mock
+rewards-helper --check-ollama
 pytest -v
 ```
+
+*(Pass `--save` with `--suggest` if you want to persist the generated preview session into SQLite.)*
 
 ---
 

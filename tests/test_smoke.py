@@ -78,3 +78,31 @@ def test_cli_version_and_info(capsys, monkeypatch, tmp_path: Path) -> None:
     out = capsys.readouterr().out
     assert "Database path:" in out
     assert "Ollama model:" in out
+
+
+def test_cli_suggest_mock_readonly_and_save(capsys, monkeypatch, tmp_path: Path) -> None:
+    db_file = tmp_path / "cli_suggest.db"
+    monkeypatch.setenv("REWARDS_HELPER_DB_PATH", str(db_file))
+
+    assert main(["--suggest", "how do solid-state batteries work", "--mock"]) == 0
+    out = capsys.readouterr().out
+    assert "Seed query: how do solid-state batteries work" in out
+    assert "mock-local" in out
+
+    db = Database(db_file)
+    try:
+        assert db.list_recent_sessions() == []
+    finally:
+        db.close()
+
+    assert main(["--suggest", "how do solid-state batteries work", "--mock", "--save"]) == 0
+    out_saved = capsys.readouterr().out
+    assert "Saved session" in out_saved
+
+    db = Database(db_file)
+    try:
+        sessions = db.list_recent_sessions()
+        assert len(sessions) == 1
+        assert sessions[0].seed_query == "how do solid-state batteries work"
+    finally:
+        db.close()

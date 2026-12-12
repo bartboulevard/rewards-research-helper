@@ -1,13 +1,17 @@
-"""CLI entry point (Milestone 1 scaffolding stub)."""
+"""CLI entry point (Milestone 2: Ollama / Mock preview & diagnostics)."""
 
 from __future__ import annotations
 
 import argparse
+import asyncio
 import platform
 import sys
 
 from rewards_helper import __version__
 from rewards_helper.config import Settings
+from rewards_helper.db import Database
+from rewards_helper.llm import LLMClient, LLMError, MockLLMClient, OllamaClient
+from rewards_helper.memory import AdaptiveMemory
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -25,7 +29,94 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Show resolved cross-platform configuration and milestone status.",
     )
+    parser.add_argument(
+        "--check-ollama",
+        action="store_true",
+        help="Check local Ollama connectivity and whether the configured model is installed.",
+    )
+    parser.add_argument(
+        "--suggest",
+        metavar="QUERY",
+        help="Generate follow-up search suggestions for a seed query from the CLI.",
+    )
+    parser.add_argument(
+        "--mock",
+        action="store_true",
+        help="Use the offline MockLLMClient instead of connecting to Ollama.",
+    )
+    parser.add_argument(
+        "--save",
+        action="store_true",
+        help="When used with --suggest, save the session and suggestions to SQLite.",
+    )
     return parser
+
+
+async def _run_check_ollama(settings: Settings) -> int:
+    client = OllamaClient(settings)
+    status = await client.health_check()
+    if not status.reachable:
+        print(f"Ollama reachable:  no ({settings.ollama_base_url})", file=sys.stderr)
+        if status.error:
+            print(f"Details:           {status.error}", file=sys.stderr)
+        return 1
+
+    print(f"Ollama reachable:  yes ({settings.ollama_base_url})")
+    print(f"Configured model:  {status.configured_model}")
+    print(f"Model installed:   {'yes' if status.configured_model_installed else 'no'}")
+    if status.available_models:
+        print(f"Installed models:  {', '.join(status.available_models)}")
+    if not status.configured_model_installed and status.error:
+        print(f"Note:              {status.error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+async def _run_suggest(
+    settings: Settings,
+    query: str,
+    use_mock: bool,
+    save: bool,
+) -> int:
+    clean_query = query.strip()
+    if not clean_query:
+        print("Error: --suggest requires a non-empty query.", file=sys.stderr)
+        return 2
+
+    client: LLMClient = MockLLMClient() if use_mock else OllamaClient(settings)
+    db = Database(settings.db_path)
+    try:
+        memory = AdaptiveMemory(db)
+        few_shot = memory.select_few_shot([clean_query], limit=settings.few_shot_limit)
+        preference_summary = memory.build_preference_summary()
+
+        try:
+            batch = await client.suggest_followups(
+                trail_queries=[clean_query],
+                few_shot=few_shot,
+                preference_summary=preference_summary,
+            )
+        except LLMError as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 1
+
+        if save:
+            session, seed_step = db.create_session(clean_query, client.model_name)
+            db.add_suggestions(session.id, seed_step.id, batch.suggestions)
+
+        print(f"Seed query: {clean_query}")
+        print(f"Model:      {client.model_name} (few-shot examples used: {len(few_shot)})")
+        if preference_summary:
+            print(f"Profile:    {preference_summary}")
+        print("")
+        for idx, item in enumerate(batch.suggestions, start=1):
+            print(f"{idx}. [{item.angle}] {item.query}")
+            print(f"   {item.reason}")
+        if save:
+            print(f"\nSaved session to {settings.db_path}")
+        return 0
+    finally:
+        db.close()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -37,13 +128,30 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     settings = Settings()
-    print(f"rewards-research-helper v{__version__} (Milestone 1: Scaffolding)")
+
+    if args.check_ollama:
+        return asyncio.run(_run_check_ollama(settings))
+
+    if args.suggest is not None:
+        return asyncio.run(
+            _run_suggest(
+                settings=settings,
+                query=args.suggest,
+                use_mock=args.mock,
+                save=args.save,
+            )
+        )
+
+    print(f"rewards-research-helper v{__version__} (Milestone 2: LLM Client & Adaptive Memory)")
     print(f"Platform:       {platform.system()} ({platform.python_version()})")
     print(f"Database path:  {settings.db_path}")
     print(f"Ollama URL:     {settings.ollama_base_url}")
     print(f"Ollama model:   {settings.ollama_model}")
     if not args.info:
-        print("\nTUI & Ollama integration are scheduled for Milestones 2-3. See docs/ARCHITECTURE.md.")
+        print(
+            "\nTry `rewards-helper --suggest \"your topic\" --mock` or `--check-ollama`. "
+            "Full Textual TUI lands in Milestone 3 (see docs/ARCHITECTURE.md)."
+        )
     return 0
 
 
