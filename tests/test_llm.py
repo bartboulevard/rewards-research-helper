@@ -1,4 +1,15 @@
-"""Unit tests for OllamaClient (HTTP-mocked with respx) and MockLLMClient."""
+"""Ühiktestid OllamaClient (respx abil simuleeritud HTTP) ja MockLLMClient klassidele.
+
+Projekti teema: Microsoft Rewardsi igapäevane abiline ja kohaliku LLM-iga
+    uurimistee (Rewards Companion & Adaptive LLM Research Trail).
+Autorid: Kaspar Pedaja, Taavi Vaino
+Eeskujuna kasutatud allikad:
+    - pytest ja pytest-asyncio dokumentatsioon (https://docs.pytest.org/)
+    - RESPX HTTPX-i testimisteegi dokumentatsioon (https://lundberg.github.io/respx/)
+Muu oluline info:
+    - Testib päringute koostamist, ühenduse kontrolli, duplikaatide eemaldamist
+      ja veakäsitlust ilma päris võrguliikluse või töötava Ollama serverita.
+"""
 
 from __future__ import annotations
 

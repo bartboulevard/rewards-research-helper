@@ -1,4 +1,14 @@
-"""Unit tests for adaptive few-shot memory ranking and preference summaries."""
+"""Ühiktestid adaptiivse few-shot mälu järjestamisele ja eelistuste kokkuvõtetele.
+
+Projekti teema: Microsoft Rewardsi igapäevane abiline ja kohaliku LLM-iga
+    uurimistee (Rewards Companion & Adaptive LLM Research Trail).
+Autorid: Kaspar Pedaja, Taavi Vaino
+Eeskujuna kasutatud allikad:
+    - pytest dokumentatsioon (https://docs.pytest.org/)
+Muu oluline info:
+    - Kontrollib teksti tokeniseerimist, varasemate sammude punktisüsteemi,
+      korduvate päringute välistamist ja eelistuste kokkuvõtte lävendit.
+"""
 
 from __future__ import annotations
 

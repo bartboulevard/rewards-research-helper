@@ -1,4 +1,15 @@
-"""Async Ollama structured-output client and offline mock fallback."""
+"""Asünkroonne Ollama struktureeritud väljundiga klient ja võrguühenduseta näidisklient.
+
+Projekti teema: Microsoft Rewardsi igapäevane abiline ja kohaliku LLM-iga
+    uurimistee (Rewards Companion & Adaptive LLM Research Trail).
+Autorid: Kaspar Pedaja, Taavi Vaino
+Eeskujuna kasutatud allikad:
+    - Ollama REST API ja struktureeritud väljundite dokumentatsioon (https://github.com/ollama/ollama/blob/main/docs/api.md)
+    - HTTPX asünkroonse kliendi dokumentatsioon (https://www.python-httpx.org/async/)
+Muu oluline info:
+    - Kasutab Pydantic JSON-skeemi, et tagada korrektselt parsitavad järelpäringud.
+    - Sisaldab võrguühenduseta MockLLMClient klassi testimiseks ja kiireks proovimiseks.
+"""
 
 from __future__ import annotations
 

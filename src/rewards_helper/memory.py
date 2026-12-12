@@ -1,4 +1,15 @@
-"""Lightweight, zero-dependency adaptive few-shot memory over SQLite trails."""
+"""Kergekaaluline väliste sõltuvusteta adaptiivne few-shot mälu SQLite uurimisteede põhjal.
+
+Projekti teema: Microsoft Rewardsi igapäevane abiline ja kohaliku LLM-iga
+    uurimistee (Rewards Companion & Adaptive LLM Research Trail).
+Autorid: Kaspar Pedaja, Taavi Vaino
+Eeskujuna kasutatud allikad:
+    - Pythoni standardteegi re ja datetime dokumentatsioon (https://docs.python.org/3/library/)
+    - In-context few-shot õppimise ja Jaccardi sarnasuse põhimõtted
+Muu oluline info:
+    - Järjestab varasemad positiivsed üleminekud teema kattuvuse, hinnangu ja
+      värskuse alusel ilma raskete masinõppeteekideta.
+"""
 
 from __future__ import annotations
 

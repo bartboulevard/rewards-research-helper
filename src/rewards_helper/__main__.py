@@ -1,4 +1,14 @@
-"""CLI entry point (Milestone 2: Ollama / Mock preview & diagnostics)."""
+"""Käsurea käivituspunkt (Ollama/näidisrežiimi eelvaade ja diagnostika).
+
+Projekti teema: Microsoft Rewardsi igapäevane abiline ja kohaliku LLM-iga
+    uurimistee (Rewards Companion & Adaptive LLM Research Trail).
+Autorid: Kaspar Pedaja, Taavi Vaino
+Eeskujuna kasutatud allikad:
+    - Pythoni standardteegi argparse ja asyncio dokumentatsioon (https://docs.python.org/3/library/argparse.html)
+Muu oluline info:
+    - Toetab käsurealippe --version, --info, --check-ollama, --suggest, --mock ja --save.
+    - Käsureakäsk --suggest on vaikimisi kirjutuskaitstud (andmebaasi salvestab ainult --save lipuga).
+"""
 
 from __future__ import annotations
 

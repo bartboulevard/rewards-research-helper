@@ -1,4 +1,14 @@
-"""Initial smoke tests for Milestone 1 scaffolding and core data layer."""
+"""Esmased suitsutestid projekti struktuurile, andmekihile ja käsurealiidesele.
+
+Projekti teema: Microsoft Rewardsi igapäevane abiline ja kohaliku LLM-iga
+    uurimistee (Rewards Companion & Adaptive LLM Research Trail).
+Autorid: Kaspar Pedaja, Taavi Vaino
+Eeskujuna kasutatud allikad:
+    - pytest dokumentatsioon (https://docs.pytest.org/)
+Muu oluline info:
+    - Kontrollib paketi versiooni, platvormiüleseid vaikesätteid, SQLite
+      andmebaasi põhioperatsioone ning käsurea --info ja --suggest --mock lippe.
+"""
 
 from __future__ import annotations
 

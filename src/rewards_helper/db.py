@@ -1,4 +1,16 @@
-"""SQLite persistence for daily checklist, streaks, and research trails."""
+"""SQLite andmebaasikiht igapäevaste ülesannete, seeriate ja uurimisteede salvestamiseks.
+
+Projekti teema: Microsoft Rewardsi igapäevane abiline ja kohaliku LLM-iga
+    uurimistee (Rewards Companion & Adaptive LLM Research Trail).
+Autorid: Kaspar Pedaja, Taavi Vaino
+Eeskujuna kasutatud allikad:
+    - Pythoni standardteegi sqlite3 dokumentatsioon (https://docs.python.org/3/library/sqlite3.html)
+    - SQLite ametlik dokumentatsioon (https://www.sqlite.org/docs.html)
+Muu oluline info:
+    - Loob vajalikud tabelid ja vaikeülesanded automaatselt esimesel käivitamisel.
+    - Salvestab kasutaja valikud ja hinnangud adaptiivse mälu ning hilisema
+      JSONL-ekspordi jaoks.
+"""
 
 from __future__ import annotations
 

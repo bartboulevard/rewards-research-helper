@@ -1,4 +1,14 @@
-"""Explicit, manual-only cross-platform browser launcher."""
+"""Platvormiülene abimoodul linkide käsitsi avamiseks kasutaja vaikebrauseris.
+
+Projekti teema: Microsoft Rewardsi igapäevane abiline ja kohaliku LLM-iga
+    uurimistee (Rewards Companion & Adaptive LLM Research Trail).
+Autorid: Kaspar Pedaja, Taavi Vaino
+Eeskujuna kasutatud allikad:
+    - Pythoni standardteegi webbrowser ja urllib.parse dokumentatsioon (https://docs.python.org/3/library/webbrowser.html)
+Muu oluline info:
+    - Avab URL-e ainult kasutaja selgel soovil (käsitsi, ilma brauseri automatiseerimiseta).
+    - Lubab turvalisuse huvides ainult http ja https protokolle.
+"""
 
 from __future__ import annotations
 

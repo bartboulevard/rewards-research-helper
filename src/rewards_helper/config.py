@@ -1,4 +1,16 @@
-"""Cross-platform application configuration backed by Pydantic Settings."""
+"""Platvormiülene rakenduse seadistus Pydantic Settingsi abil.
+
+Projekti teema: Microsoft Rewardsi igapäevane abiline ja kohaliku LLM-iga
+    uurimistee (Rewards Companion & Adaptive LLM Research Trail).
+Autorid: Kaspar Pedaja, Taavi Vaino
+Eeskujuna kasutatud allikad:
+    - Pydantic Settings dokumentatsioon (https://docs.pydantic.dev/latest/concepts/pydantic_settings/)
+    - platformdirs dokumentatsioon (https://platformdirs.readthedocs.io/)
+Muu oluline info:
+    - Toetab .env faili ja REWARDS_HELPER_* keskkonnamuutujaid.
+    - Leiab SQLite andmebaasi vaiketee operatsioonisüsteemi järgi
+      (Linux, Windows, macOS).
+"""
 
 from __future__ import annotations
 

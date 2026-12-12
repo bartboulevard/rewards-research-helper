@@ -1,4 +1,14 @@
-"""Domain and structured-output data models."""
+"""Rakenduse domeeni- ja struktureeritud LLM-väljundi andmemudelid.
+
+Projekti teema: Microsoft Rewardsi igapäevane abiline ja kohaliku LLM-iga
+    uurimistee (Rewards Companion & Adaptive LLM Research Trail).
+Autorid: Kaspar Pedaja, Taavi Vaino
+Eeskujuna kasutatud allikad:
+    - Pydantic v2 dokumentatsioon (https://docs.pydantic.dev/latest/)
+Muu oluline info:
+    - Kirjeldab valideeritavad andmemudelid igapäevaste ülesannete,
+      järjepidevuse statistika, uurimissessioonide ja järelpäringute jaoks.
+"""
 
 from __future__ import annotations
 

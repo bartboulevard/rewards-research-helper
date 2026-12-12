@@ -1,4 +1,14 @@
-"""Unit tests for explicit manual browser launcher helpers."""
+"""Ühiktestid käsitsi brauserilingi avamise abifunktsioonidele.
+
+Projekti teema: Microsoft Rewardsi igapäevane abiline ja kohaliku LLM-iga
+    uurimistee (Rewards Companion & Adaptive LLM Research Trail).
+Autorid: Kaspar Pedaja, Taavi Vaino
+Eeskujuna kasutatud allikad:
+    - pytest dokumentatsioon (https://docs.pytest.org/)
+Muu oluline info:
+    - Kontrollib otsingu-URL-ide kodeerimist, protokollide valideerimist ja
+      webbrowser.open_new_tab väljakutseid (monkeypatch abil, päris brauserit avamata).
+"""
 
 from __future__ import annotations
 
