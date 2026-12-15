@@ -1,11 +1,13 @@
-"""Käsurea käivituspunkt (Ollama/näidisrežiimi eelvaade ja diagnostika).
+"""Käsurea käivituspunkt (Textual TUI, Ollama/näidisrežiimi eelvaade ja diagnostika).
 
 Projekti teema: Microsoft Rewardsi igapäevane abiline ja kohaliku LLM-iga
     uurimistee (Rewards Companion & Adaptive LLM Research Trail).
 Autorid: Kaspar Pedaja, Taavi Vaino
 Eeskujuna kasutatud allikad:
     - Pythoni standardteegi argparse ja asyncio dokumentatsioon (https://docs.python.org/3/library/argparse.html)
+    - Textual raamistiku dokumentatsioon (https://textual.textualize.io/)
 Muu oluline info:
+    - Vaikimisi käivitab interaktiivse Textual terminaliliidese (toetab ka --mock lippu).
     - Toetab käsurealippe --version, --info, --check-ollama, --suggest, --mock ja --save.
     - Käsureakäsk --suggest on vaikimisi kirjutuskaitstud (andmebaasi salvestab ainult --save lipuga).
 """
@@ -22,6 +24,7 @@ from rewards_helper.config import Settings
 from rewards_helper.db import Database
 from rewards_helper.llm import LLMClient, LLMError, MockLLMClient, OllamaClient
 from rewards_helper.memory import AdaptiveMemory
+from rewards_helper.tui import RewardsResearchApp
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -152,16 +155,16 @@ def main(argv: list[str] | None = None) -> int:
             )
         )
 
-    print(f"rewards-research-helper v{__version__} (Milestone 2: LLM Client & Adaptive Memory)")
-    print(f"Platform:       {platform.system()} ({platform.python_version()})")
-    print(f"Database path:  {settings.db_path}")
-    print(f"Ollama URL:     {settings.ollama_base_url}")
-    print(f"Ollama model:   {settings.ollama_model}")
-    if not args.info:
-        print(
-            "\nTry `rewards-helper --suggest \"your topic\" --mock` or `--check-ollama`. "
-            "Full Textual TUI lands in Milestone 3 (see docs/ARCHITECTURE.md)."
-        )
+    if args.info:
+        print(f"rewards-research-helper v{__version__} (Milestone 3: Textual Terminal UI)")
+        print(f"Platform:       {platform.system()} ({platform.python_version()})")
+        print(f"Database path:  {settings.db_path}")
+        print(f"Ollama URL:     {settings.ollama_base_url}")
+        print(f"Ollama model:   {settings.ollama_model}")
+        return 0
+
+    app = RewardsResearchApp(settings=settings, use_mock=args.mock)
+    app.run()
     return 0
 
 

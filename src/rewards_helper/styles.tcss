@@ -1,0 +1,157 @@
+Screen {
+    layout: vertical;
+}
+
+#workspace {
+    height: 1fr;
+}
+
+#left-pane {
+    width: 34%;
+    min-width: 28;
+    border-right: solid $primary-darken-2;
+    padding: 1 1;
+    layout: vertical;
+}
+
+#streak-card {
+    background: $surface;
+    border: round $accent;
+    padding: 1 1;
+    margin-bottom: 1;
+    height: auto;
+}
+
+#checklist-title {
+    text-style: bold;
+    color: $text;
+    margin-bottom: 1;
+}
+
+#checklist-container {
+    height: 1fr;
+    padding: 0 0;
+}
+
+#checklist-container Checkbox {
+    width: 100%;
+    margin-bottom: 1;
+}
+
+#left-hints {
+    color: $text-muted;
+    border-top: solid $panel;
+    padding-top: 1;
+    height: auto;
+}
+
+#right-pane {
+    width: 1fr;
+    padding: 1 2;
+    layout: vertical;
+}
+
+#seed-bar {
+    height: auto;
+    margin-bottom: 1;
+}
+
+#seed-input {
+    width: 1fr;
+    margin-right: 1;
+}
+
+#explore-btn {
+    width: auto;
+    min-width: 11;
+}
+
+#trail-breadcrumb {
+    background: $surface;
+    border: round $primary-darken-1;
+    padding: 0 1;
+    margin-bottom: 1;
+    height: auto;
+}
+
+#profile-hint {
+    color: $text-muted;
+    margin-bottom: 1;
+    height: auto;
+}
+
+#loading {
+    height: 3;
+    display: none;
+}
+
+#loading.visible {
+    display: block;
+}
+
+#suggestions-list {
+    height: 1fr;
+    border: round $panel;
+    background: $surface;
+}
+
+#suggestions-list ListItem {
+    padding: 1 1;
+}
+
+#suggestions-list ListItem.--highlight {
+    background: $primary-darken-2;
+}
+
+.suggestion-title {
+    text-style: bold;
+}
+
+.suggestion-reason {
+    color: $text-muted;
+}
+
+#status-bar {
+    height: auto;
+    color: $text-muted;
+    border-top: solid $panel;
+    padding-top: 1;
+    margin-top: 1;
+}
+
+AddTaskModal {
+    align: center middle;
+}
+
+#add-task-dialog {
+    width: 60;
+    max-width: 90%;
+    height: auto;
+    background: $surface;
+    border: thick $accent;
+    padding: 1 2;
+}
+
+#add-task-dialog Label {
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+#add-task-dialog Input {
+    margin-bottom: 1;
+}
+
+#modal-error {
+    color: $error;
+    height: auto;
+    margin-bottom: 1;
+}
+
+#modal-buttons {
+    height: auto;
+    align-horizontal: right;
+}
+
+#modal-buttons Button {
+    margin-left: 1;
+}

@@ -1,8 +1,8 @@
 # Rewards Companion & Adaptive LLM Research Trail
 
-> **Project Status**: **Milestone 2 (LLM Client, Adaptive Memory & Browser Helper)**.
-> Includes cross-platform package scaffolding, SQLite persistence/models, adaptive few-shot memory, async Ollama structured-output client + offline `--mock` fallback, manual browser helpers, CLI preview commands, and automated tests.
-> See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system design and upcoming milestones (Textual TUI and LoRA fine-tuning scripts).
+> **Project Status**: **Milestone 3 (Textual Terminal UI)**.
+> Includes the full interactive two-pane Textual TUI (Daily Rewards Companion + Adaptive LLM Research Trail), SQLite persistence, adaptive few-shot memory, async Ollama client + offline `--mock` mode, manual browser helpers, and automated tests.
+> See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system design and Milestone 4 (LoRA / QLoRA fine-tuning pipeline).
 
 A cross-platform **Textual** terminal application (**Linux, Windows, macOS**) designed to pair:
 
@@ -36,7 +36,30 @@ py -m venv .venv
 pip install -e ".[dev]"
 ```
 
-### Verify & Preview from the CLI
+### Run the Textual TUI
+
+```bash
+# Offline demo mode (works immediately on any OS without Ollama):
+rewards-helper --mock
+
+# Live mode (uses local Ollama):
+rewards-helper
+```
+
+### TUI Keybindings
+
+| Key | Action |
+| :--- | :--- |
+| `n` | Focus seed query input to start a new research trail |
+| `Enter` | Follow the highlighted suggestion and branch the next follow-ups |
+| `o` | Open the highlighted query in Bing in your default browser |
+| `r` | Open the Microsoft Rewards dashboard in your default browser |
+| `+` / `-` | Upvote (`+1`) or downvote (`-1`) the highlighted suggestion |
+| `b` | Step back one level in the current trail to explore another branch |
+| `a` | Add a custom task to your daily checklist |
+| `q` / `Ctrl+Q` | Quit |
+
+### CLI Diagnostics & Tests
 
 ```bash
 rewards-helper --info
