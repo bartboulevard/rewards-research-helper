@@ -1,0 +1,18 @@
+# Ollama Modelfile template for running a merged fine-tuned GGUF inside the TUI.
+#
+# Typical workflow after `python training/train_lora.py`:
+#   1. Merge the LoRA adapter into the base Hugging Face model (peft `merge_and_unload()`)
+#      and convert the merged safetensors directory to GGUF (e.g. via llama.cpp `convert_hf_to_gguf.py`).
+#   2. Copy this template to `training/Modelfile` and update the `FROM` path below.
+#   3. Register the model in Ollama:
+#        ollama create my-trail-model -f training/Modelfile
+#   4. Point the TUI at your custom model via `.env`:
+#        REWARDS_HELPER_OLLAMA_MODEL=my-trail-model
+
+FROM ./models/trail-lora-merged-q4_k_m.gguf
+
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER num_ctx 2048
+
+SYSTEM """You are an interactive research trail assistant. Given a user's current sequence of search queries, propose natural, curious, specific follow-up search queries across diverse angles (deep_dive, comparison, practical, counterpoint, adjacent) in strict JSON matching the requested schema."""

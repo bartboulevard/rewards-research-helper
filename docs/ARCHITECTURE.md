@@ -44,16 +44,17 @@ flowchart LR
 | `src/rewards_helper/config.py` | Cross-platform `Settings` via `pydantic-settings` + `platformdirs` | Ready |
 | `src/rewards_helper/models.py` | Pydantic models for structured LLM outputs, tasks, streaks, and trail steps | Ready |
 | `src/rewards_helper/db.py` | SQLite persistence for daily checklists, streaks, and branching research trails | Ready |
-| `src/rewards_helper/__main__.py` | CLI entry point (launches Textual TUI + `--info`, `--check-ollama`, `--suggest`, `--mock`) | Ready |
+| `src/rewards_helper/__main__.py` | CLI entry point (Textual TUI + `--info`, `--check-ollama`, `--suggest`, `--export`, `--mock`) | Ready |
 | `src/rewards_helper/memory.py` | Adaptive few-shot retriever & preference summary | Ready |
 | `src/rewards_helper/llm.py` | Async `OllamaClient` + `MockLLMClient` fallback | Ready |
 | `src/rewards_helper/browser.py` | Explicit manual browser launcher (`webbrowser`) | Ready |
-| `src/rewards_helper/tui.py` & `styles.tcss` | Two-pane Textual TUI (Daily Companion + Research Trail) | Ready |
-| `training/` | Dataset exporter, LoRA/QLoRA trainer, base-vs-tuned comparison, Ollama `Modelfile` | Planned (M4) |
+| `src/rewards_helper/export.py` | UTF-8 SFT JSONL dataset exporter, validator, and 25-example demo seeder | Ready |
+| `src/rewards_helper/tui.py` & `styles.tcss` | Two-pane Textual TUI (Daily Companion + Research Trail + `e` export) | Ready |
+| `training/` | Dataset exporter CLI, cross-platform LoRA/QLoRA trainer, base-vs-tuned comparison, Ollama `Modelfile` | Ready |
 
 ## Milestones
 
 - **M1 — Scaffolding & Core Data Layer** *(Done)*: Package layout, cross-platform config, SQLite schema/persistence, CLI stub, docs, and smoke tests.
 - **M2 — LLM Client & Adaptive Memory** *(Done)*: Ollama structured-output client, mock client, few-shot transition retriever, manual browser helper, and CLI preview commands.
-- **M3 — Textual Terminal UI** *(Current)*: Interactive two-pane dashboard with keybindings, branching trail history, ratings, custom tasks modal, and headless Textual tests.
-- **M4 — LoRA / QLoRA Pipeline**: JSONL export, starter demo dataset, cross-platform LoRA trainer, and side-by-side comparison CLI.
+- **M3 — Textual Terminal UI** *(Done)*: Interactive two-pane dashboard with keybindings, branching trail history, ratings, custom tasks modal, and headless Textual tests.
+- **M4 — LoRA / QLoRA Pipeline** *(Done)*: Shared UTF-8 JSONL export (`e` in TUI & `--export` CLI), 25-example demo seeder, cross-platform LoRA/QLoRA trainer with `--dry-run`, side-by-side comparison CLI, and Ollama `Modelfile.template`.

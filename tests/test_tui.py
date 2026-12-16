@@ -21,6 +21,7 @@ from pathlib import Path
 from textual.widgets import Checkbox, Input, ListView, Static
 
 from rewards_helper.config import Settings
+from rewards_helper.export import validate_jsonl_dataset
 from rewards_helper.tui import RewardsResearchApp, SuggestionItem
 
 
@@ -69,8 +70,9 @@ async def test_tui_research_trail_branching_rating_and_browser(
     opened_urls: list[str] = []
     monkeypatch.setattr(webbrowser, "open_new_tab", lambda url: opened_urls.append(url) or True)
 
+    export_file = tmp_path / "tui_export.jsonl"
     settings = Settings(_env_file=None, db_path=tmp_path / "tui_trail.db")
-    app = RewardsResearchApp(settings=settings, use_mock=True)
+    app = RewardsResearchApp(settings=settings, use_mock=True, export_path=export_file)
 
     async with app.run_test(size=(120, 40)) as pilot:
         await pilot.pause()
@@ -139,3 +141,10 @@ async def test_tui_research_trail_branching_rating_and_browser(
         assert app.current_step.parent_step_id is None
         restored_items = [c for c in list_view.children if isinstance(c, SuggestionItem)]
         assert [it.step.id for it in restored_items] == [it.step.id for it in items]
+
+        # Export chosen/upvoted transition with 'e'
+        await pilot.press("e")
+        await pilot.pause()
+        assert export_file.exists()
+        assert validate_jsonl_dataset(export_file) == 1
+        assert "Exported 1 trail transition" in str(app.query_one("#status-bar", Static).content)

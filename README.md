@@ -1,8 +1,7 @@
 # Rewards Companion & Adaptive LLM Research Trail
 
-> **Project Status**: **Milestone 3 (Textual Terminal UI)**.
-> Includes the full interactive two-pane Textual TUI (Daily Rewards Companion + Adaptive LLM Research Trail), SQLite persistence, adaptive few-shot memory, async Ollama client + offline `--mock` mode, manual browser helpers, and automated tests.
-> See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system design and Milestone 4 (LoRA / QLoRA fine-tuning pipeline).
+> **Project Status**: **All 4 Milestones Complete** (Scaffolding & SQLite -> Ollama/Mock & Adaptive Memory -> Textual TUI -> JSONL Export & LoRA/QLoRA Pipeline).
+> See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system design and [training/README.md](training/README.md) for the hands-on LoRA fine-tuning guide.
 
 A cross-platform **Textual** terminal application (**Linux, Windows, macOS**) designed to pair:
 
@@ -57,18 +56,20 @@ rewards-helper
 | `+` / `-` | Upvote (`+1`) or downvote (`-1`) the highlighted suggestion |
 | `b` | Step back one level in the current trail to explore another branch |
 | `a` | Add a custom task to your daily checklist |
+| `e` | Export chosen/upvoted trail transitions to `data/trails_sft.jsonl` |
 | `q` / `Ctrl+Q` | Quit |
 
-### CLI Diagnostics & Tests
+### CLI Diagnostics, Export & Tests
 
 ```bash
 rewards-helper --info
 rewards-helper --suggest "how do solid-state batteries work" --mock
 rewards-helper --check-ollama
+rewards-helper --export data/trails_sft.jsonl
 pytest -v
 ```
 
-*(Pass `--save` with `--suggest` if you want to persist the generated preview session into SQLite.)*
+*(Pass `--save` with `--suggest` to store a preview session, or `--only-upvoted` with `--export` to export only `+1` rated transitions.)*
 
 ---
 

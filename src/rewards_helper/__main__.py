@@ -18,10 +18,12 @@ import argparse
 import asyncio
 import platform
 import sys
+from pathlib import Path
 
 from rewards_helper import __version__
 from rewards_helper.config import Settings
 from rewards_helper.db import Database
+from rewards_helper.export import export_transitions_jsonl
 from rewards_helper.llm import LLMClient, LLMError, MockLLMClient, OllamaClient
 from rewards_helper.memory import AdaptiveMemory
 from rewards_helper.tui import RewardsResearchApp
@@ -61,6 +63,16 @@ def build_parser() -> argparse.ArgumentParser:
         "--save",
         action="store_true",
         help="When used with --suggest, save the session and suggestions to SQLite.",
+    )
+    parser.add_argument(
+        "--export",
+        metavar="PATH",
+        help="Export chosen/upvoted research trail transitions to a UTF-8 JSONL file.",
+    )
+    parser.add_argument(
+        "--only-upvoted",
+        action="store_true",
+        help="When used with --export, include only explicitly upvoted (+1) transitions.",
     )
     return parser
 
@@ -155,8 +167,22 @@ def main(argv: list[str] | None = None) -> int:
             )
         )
 
+    if args.export:
+        db = Database(settings.db_path)
+        try:
+            out_path = Path(args.export)
+            count = export_transitions_jsonl(
+                db,
+                out_path,
+                only_upvoted=args.only_upvoted,
+            )
+            print(f"Exported {count} transition(s) to {out_path}")
+            return 0
+        finally:
+            db.close()
+
     if args.info:
-        print(f"rewards-research-helper v{__version__} (Milestone 3: Textual Terminal UI)")
+        print(f"rewards-research-helper v{__version__} (Milestone 4: Full Pipeline)")
         print(f"Platform:       {platform.system()} ({platform.python_version()})")
         print(f"Database path:  {settings.db_path}")
         print(f"Ollama URL:     {settings.ollama_base_url}")

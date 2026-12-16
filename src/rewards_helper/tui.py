@@ -15,6 +15,8 @@ Muu oluline info:
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from textual import on, work
 from textual.app import App, ComposeResult
 from textual.binding import Binding
@@ -36,6 +38,7 @@ from textual.widgets import (
 from rewards_helper.browser import open_rewards_dashboard, open_search_query
 from rewards_helper.config import Settings
 from rewards_helper.db import Database
+from rewards_helper.export import export_transitions_jsonl
 from rewards_helper.llm import LLMClient, LLMError, MockLLMClient, OllamaClient
 from rewards_helper.memory import AdaptiveMemory
 from rewards_helper.models import ResearchSession, TrailStep
@@ -140,6 +143,7 @@ class RewardsResearchApp(App[None]):
         Binding("-", "downvote", "-1"),
         Binding("b", "step_back", "Back"),
         Binding("a", "add_task", "Add Task"),
+        Binding("e", "export_dataset", "Export"),
         Binding("q", "quit", "Quit"),
         Binding("ctrl+q", "quit", "Quit", show=False, priority=True),
     ]
@@ -150,10 +154,12 @@ class RewardsResearchApp(App[None]):
         client: LLMClient | None = None,
         db: Database | None = None,
         use_mock: bool = False,
+        export_path: Path | None = None,
     ) -> None:
         super().__init__()
         self.settings = settings or Settings()
         self.use_mock = use_mock
+        self.export_path = export_path or (Path.cwd() / "data" / "trails_sft.jsonl")
         self._owns_db = db is None
         self.db = db or Database(self.settings.db_path)
         self.memory = AdaptiveMemory(self.db)
@@ -465,3 +471,16 @@ class RewardsResearchApp(App[None]):
             self._set_status(f"Added daily task '{title}'.")
 
         self.push_screen(AddTaskModal(), _handle_result)
+
+    def action_export_dataset(self) -> None:
+        try:
+            count = export_transitions_jsonl(self.db, self.export_path)
+        except OSError as exc:
+            self._set_status(f"Export failed: {exc}")
+            return
+        if count == 0:
+            self._set_status(
+                f"Wrote 0 transitions to {self.export_path} (follow or upvote steps first)."
+            )
+            return
+        self._set_status(f"Exported {count} trail transition(s) to {self.export_path}.")
